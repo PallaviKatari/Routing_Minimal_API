@@ -10,7 +10,21 @@ using Routing_Minimal_API.Endpoints.Users;
 //✅ No controllers / no MVC — pure Minimal API
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add Swagger/OpenAPI services
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
+
+// Enable Swagger middleware
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    // Set Swagger UI at /swagger
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "API v1");
+    options.RoutePrefix = "swagger"; // ensures /swagger is the UI path
+});
 
 // BASE GROUP
 var api = app.MapGroup("/api");
